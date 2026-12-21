@@ -1,0 +1,72 @@
+# Photo log: every photo used in a scheduled post
+Rule: one photo = one post within 3 months. Photos from posts 3+ months old can be reused. Check this list before using any photo.
+
+## Reels (Facebook + Instagram, Tuesdays 11 a.m.)
+| Date | Reel | Photos |
+|---|---|---|
+| Dec 9 | Pipe burst? Find it, dry it, document it | past7, past4, past19, past27 |
+| Dec 16 | Freeze alert | web_frozen_pipes, web_frozen_pipeline, p4 (website), web_frozen_outlet, p1 (website) |
+| Dec 23 | The first 48 hours | past12, past2, past13, past16, past5 |
+| Dec 30 | 2 a.m. call (approved, scheduled) | past8, past21, past26, past29 |
+| Jan 6 | Storm ready | web_flooded_street, p2, p6, p5 (website), past37 |
+
+## Google Business (Thursdays/Fridays 10 a.m.)
+| Week | Post | Photo |
+|---|---|---|
+| 1 | Emergency water extraction | past-post pool #30 |
+| 2 | Structural drying | #28 |
+| 3 | Moisture mapping | p9 (website) |
+| 4 | Mold prevention | #14 |
+| 5 | Sewage cleanup | #20 |
+| 6 | Storm & roof leaks | #35 |
+| 7 | Commercial water damage | #41 |
+| 8 | Insurance claims | #25 |
+| 9 | Burst pipe: what to do | #18 |
+| 10 | Service area | #23 |
+
+Retired (do not reuse): the old reel cuts in ideas/ and with_sound/, the hidden-leak carousel, insurance graphic and Gene's review card photos.
+
+## Dropbox "Best Photos For Social Media Posts" (pulled Dec 8)
+| Reel | Photos |
+|---|---|
+| Real jobs: what we walk into (POSTED Dec 7, test post) | d06, d05, d16 |
+| Hidden water (SCHEDULED Tue Jan 13 2027, FB 6b19dd48e63d8e6a1bc888cc / IG 6b19e510e0c82bff34fa4041) | d10, d13, d14 |
+| Small leak, big spread (SCHEDULED Tue Jan 20 2027, FB 6b19f3d5c48a84973967ec32 / IG 6b1a0365cd9f69c76fc3e2e4) | d08, d04, d11 |
+| Tree through the roof (POSTED Tue Dec 15 2026, FB 6b21a8639f30ec2de90d34bc / IG 6b21a873653045a6cdc74396; whole-photo version) | t4, t5, t6 cropped to the roof (porch and personal items cut out), t7, t8, t1, t3, t2: all 8 tree-job photos, owner sent Dec 15, EXIF stripped. Free to reuse after Mar 15 2027 |
+
+In reserve (unused): d03. (d09 now in Google post wk 10.)
+Held back, same room as a photo already scheduled:
+- d12 = past13 room (Dec 23 reel); d15, d19 = past12 room (Dec 23 reel)
+- d01, d02, d18 = blue room in p5 (Jan 6 storm reel)
+- d17 = dining room in Google post wk 6 (Jan 15); d07 = living room in p2 (Jan 6 storm reel)
+
+## Google Business Profile: Photos section (manual uploads by owner)
+| Week | Photo | Dropbox source | Uploaded? |
+|---|---|---|---|
+| Dec 7 | 1 ceiling opened for drying | d07 | yes (owner confirmed Dec 9) |
+| Dec 7 | 2 air movers drying bedroom | d01 | yes (owner confirmed Dec 9) |
+| Dec 7 | 3 flood cut, living room | d12 | yes (owner confirmed Dec 9) |
+| Dec 7 | 4 bedroom dried, flood cuts | d15 | yes (owner confirmed Dec 9) |
+
+Google post wk 10 (Feb 12) photo swapped Dec 9: was an identifiable house front, now Dropbox d09 (hallway flood cuts).
+
+### Tree job photos (owner sent Dec 15): stored in photos/tree-job-2026-12/ (EXIF stripped; also in the media repo)
+- Reel: posted Dec 15 on FB + IG (all 8).
+- Google post: Sat Dec 19 10am, 02_tree-fell-on-house card (Buffer 6b21a95d62f2d14a9b01d4f7).
+- GBP Photos section (owner uploads by hand, spread across the week):
+
+| Week | Photos | Uploaded? |
+|---|---|---|
+| Dec 15 | all 8 (01-08): owner asked for all at once, sent to owner to upload by hand | pending: ask owner |
+
+## Oct 2024 job photos (uploaded to Dropbox Dec 19 2026; 4 houses: A=Oct 12, B=Oct 2, C=Oct 6, D=Oct 3 2024)
+EXIF-stripped copies: photos/oct2024-jobs/. City/job NOT confirmed (block walls, palms, canal view; ask owner before any city write-up).
+| Reel (draft) | Photos | Status |
+|---|---|---|
+| 10-flood-cuts-bedroom | B14, B13, B15 (same bedroom) | SCHEDULED Tue Jan 27 2027, FB 6b26f0b98853afb10be88979 / IG 6b26f0e6544619e160bfca56 |
+| 11-water-on-hardwood | B02, B07, B03 (living/dining) | SCHEDULED Tue Feb 3 2027, FB 6b26f134544619e160bfdcff / IG 6b26f6a88853afb10bea7704 |
+| 12-tile-and-block-walls | D00, D04, D05 (same room) | SCHEDULED Tue Feb 10 2027, FB 6b26f6b28853afb10bea770d / IG 6b26f6b7c7a6e541bdee9b44 |
+| 13-contents-covered | A01, A02 (cropped right, window out), A04 (same room) | APPROVED for Tue Feb 17 (Buffer asset 6b26f778437a3cfb8ff830d2), schedule when queue opens |
+| 14-high-flood-cuts | C08, C03, C02 (hall/entry) | APPROVED for Tue Feb 24 (Buffer asset 6b26f77acbd8112721676a57), schedule when queue opens |
+Avoid: D02, D03, A03 (palm trees; owner: no palms), A05 (unclear greenery), B16 (person in doorway), C04 (branded exercise bike), C09 (printed insulation brand), D01 (shop-vac close-up), B03 right edge (branded bag; cropped out).
+Unused, still free (check windows for palms): A06-A14, B01,B04-B06,B08-B12, C00,C01,C05-C07.
