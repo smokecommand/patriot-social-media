@@ -78,8 +78,8 @@ Oct 2024 photo codes in Dropbox "Best Photos": A## = "#.jpg", B## = "# (1).jpg" 
 | Piece | Photos (file_id) | Buffer FB / IG | Status |
 |---|---|---|---|
 | images-dec-2026/3-adjuster-first-hour-tips.jpg | none | 6b1a0d4d1f3063f9dd455f97 / 6b1a0d4e6ff2a3f273ce5746 | SCHEDULED Sat Jan 16 2027 11 AM |
-| reels-2026-12/10-flood-cuts-bedroom.mp4 (rebuild) | B14 id:qdwrKmx0-jEAAAAAAAAAAQ, B13 id:ZXp0_MH1DWUAAAAAAAAAAQ, B15 id:7bZX7Hf8qvEAAAAAAAAAAQ | 6b2acf20686d599fa871e5b5 / 6b2acf20686d599fa871e5b8 | DRAFT, needs OK, for Wed Jan 27 |
+| reels-2026-12/10-flood-cuts-bedroom.mp4 (rebuild) | B14 id:qdwrKmx0-jEAAAAAAAAAAQ, B13 id:ZXp0_MH1DWUAAAAAAAAAAQ, B15 id:7bZX7Hf8qvEAAAAAAAAAAQ | 6b2acf20686d599fa871e5b5 / 6b2acf20686d599fa871e5b8 | APPROVED by Dustin Dec 22, draft until a slot opens, for Wed Jan 27 |
 | reels-2026-12/13-contents-covered.mp4 (rebuild; papers on the table blurred) | A01 id:eOnTUSZVK7IAAAAAAAAAAQ, A02 id:oM2Ox2oVzQsAAAAAAAAAAQ, A04 id:0f0v-2MtFDUAAAAAAAAAAQ | 6b2acf2097b6cc552151ef58 / 6b2acf2097b6cc552151ef59 | DRAFT, needs OK and answer: did our crew move and cover the furniture? For Wed Feb 17 |
-| reels-2026-12/14-high-flood-cuts.mp4 (rebuild) | C08 id:7Qd5Rhee5XkAAAAAAAAAAQ, C03 id:YU_kwiXK9S8AAAAAAAAAAQ, C02 id:ZcQj1Uq2evwAAAAAAAAAAQ | 6b2acf218eb991d929720780 / 6b2acf21686d599fa871e5ba | DRAFT, needs OK, for Wed Feb 24 |
+| reels-2026-12/14-high-flood-cuts.mp4 (rebuild) | C08 id:7Qd5Rhee5XkAAAAAAAAAAQ, C03 id:YU_kwiXK9S8AAAAAAAAAAQ, C02 id:ZcQj1Uq2evwAAAAAAAAAAQ | 6b2acf218eb991d929720780 / 6b2acf21686d599fa871e5ba | APPROVED by Dustin Dec 22, draft until a slot opens, for Wed Feb 24 |
 
 Photos stay in "Best Photos" until their reel is scheduled. The Jan 27 "SCHEDULED" row above for reel 10 is wrong: those Buffer posts do not exist.
