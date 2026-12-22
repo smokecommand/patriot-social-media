@@ -1,8 +1,9 @@
-"""Build PWMS reels to the Dec 20 2026 rules (same look as reel 15 v6).
+"""Build PWMS reels to Dustin's Dec 20 and Dec 22 2026 rules.
 
 Usage: python3 reels_v9.py PHOTO_DIR OUT_DIR [reel-name ...]
 PHOTO_DIR holds <code>.jpg files (codes are listed in photo_log.md).
 Layout: 2.8 s per photo, 0.4 s crossfade, 300 px corner logo, 900 px end-card logo.
+Wording sits at the very bottom on a solid navy panel; the whole 3:4 photo shows above it.
 Sound: reels-v2/03-first-48-hours.mp4, 0-10.4 s then the 4.4-10.4 s phrase repeated.
 """
 import os
@@ -20,6 +21,11 @@ FONTS = "/usr/share/fonts/opentype/inter/Inter-%s.otf"
 W, H, PHOTO_H = 1080, 1920, 1440
 NAVY, GOLD, WHITE, SOFT = (27, 41, 71), (230, 162, 26), (255, 255, 255), (226, 232, 242)
 SLIDE, FADE, END, BED = 2.8, 0.4, 4.2, 30
+BOTTOM = 1850  # lowest edge of the wording
+TEXT = {"title": 92, "body": 46, "kicker": 40}
+# reels first approved with larger wording keep that size
+TEXT_BY_REEL = {name: {"title": 104, "body": 50, "kicker": 46}
+                for name in ("11-water-on-hardwood", "12-tile-and-block-walls")}
 
 # blur = boxes (in 1080x1440 photo pixels) over papers, labels or anything private.
 # crop = (left, top, right, bottom) as fractions of the photo; keep it 3:4.
@@ -28,6 +34,14 @@ REELS = {
         dict(c="B14", kicker="FLOODED BEDROOM", title="WET\nDRYWALL", body="Water wicks up the walls fast."),
         dict(c="B13", kicker="SO WE", title="FLOOD\nCUT", body="Wet drywall cut out."),
         dict(c="B15", kicker="NOTHING HIDDEN", title="OPEN TO\nTHE STUDS", body="Now the walls can dry.")]),
+    "11-water-on-hardwood": (("WATER ON HARDWOOD?", "DON'T WAIT ON IT.", "Fast drying protects your floors · 24/7"), [
+        dict(c="B02", kicker="SEE THAT DARK SPOT?", title="WATER IN\nTHE WOOD", body="Hardwood soaks it up."),
+        dict(c="B07", kicker="DOORS OFF", title="WALLS\nOPENED", body="Moisture can't hide behind drywall."),
+        dict(c="B03", crop=(0, 0.08, 0.86, 0.94), kicker="EVERY ROOM", title="CHECKED", body="We meter the floors and walls.")]),
+    "12-tile-and-block-walls": (("WATER IN THE WALLS?", "OPEN IT. DRY IT.", "Then we put it back together · 24/7"), [
+        dict(c="D00", kicker="TILE FLOORS, BLOCK WALLS", title="WATER STILL\nGETS IN", body="Drywall and baseboards soak it up."),
+        dict(c="D04", kicker="FLOOD CUT", title="ALL THE WAY\nAROUND", body="Wet drywall out, wall by wall."),
+        dict(c="D05", kicker="VANITY PULLED", title="READY\nTO DRY", body="Next step: rebuild.")]),
     "13-contents-covered": (("FLOODED HOME?", "WE COVER YOUR STUFF.", "Then we dry the house · 24/7"), [
         dict(c="A01", blur=[(238, 868, 428, 956)], kicker="FURNITURE", title="UP OFF\nTHE FLOOR", body="Moved before the walls come open."),
         dict(c="A02", crop=(0.33, 0.13, 1.0, 0.80), blur=[(542, 966, 768, 1092)], kicker="WRAPPED IN", title="PLASTIC", body="Kept clean from the dust."),
@@ -57,7 +71,7 @@ def center(draw, y, text, f, fill):
     draw.text(((W - draw.textlength(text, font=f)) / 2, y), text, font=f, fill=fill)
 
 
-def slide(photo_dir, s):
+def slide(photo_dir, s, size):
     im = ImageOps.exif_transpose(Image.open(os.path.join(photo_dir, s["c"] + ".jpg"))).convert("RGB")
     if "crop" in s:
         l, t, r, b = s["crop"]
@@ -69,26 +83,31 @@ def slide(photo_dir, s):
         im.paste(im.filter(ImageFilter.GaussianBlur(12)), (0, 0), mask.filter(ImageFilter.GaussianBlur(4)))
     fr = Image.new("RGB", (W, H), NAVY)
     fr.paste(im, (0, 0))
-    # photo fades into the navy text panel
+    # only the last strip of the photo softens into the navy panel
     fade = Image.new("L", (1, H), 255)
     for y in range(PHOTO_H):
-        fade.putpixel((0, y), max(0, min(255, int(255 * (y - 1190) / 230))))
+        fade.putpixel((0, y), max(0, min(255, int(255 * (y - 1385) / 55))))
     fr.paste(NAVY, (0, 0), fade.resize((W, H)))
-    # soft navy glow so the white logo reads on pale walls
+    # tight shadow so the white logo reads on pale walls without hazing the photo
     lg = logo(300)
-    glow = Image.new("L", (W // 4, 150), 0)
-    ImageDraw.Draw(glow).rounded_rectangle([0, 0, 95, 82], 20, fill=215)
-    glow = glow.filter(ImageFilter.GaussianBlur(14)).resize((W, 600))
-    fr.paste(NAVY, (0, 0), glow)
+    shadow = Image.new("L", (W, H), 0)
+    shadow.paste(lg.getchannel("A"), (40, 43))
+    shadow = shadow.crop((0, 0, 420, 400)).filter(ImageFilter.GaussianBlur(9)).point(lambda v: min(225, v * 2))
+    fr.paste((8, 14, 28), (0, 0), shadow)
     fr.paste(lg, (40, 40), lg)
     d = ImageDraw.Draw(fr)
-    d.text((70, 1330), s["kicker"], font=font("Bold", 40), fill=GOLD)
-    d.rectangle([70, 1385, 160, 1391], fill=GOLD)
-    y = 1420
-    for line in s["title"].split("\n"):
-        d.text((70, y), line, font=font("ExtraBold", 92), fill=WHITE)
-        y += 102
-    d.text((70, y + 14), s["body"], font=font("SemiBold", 46), fill=SOFT)
+    lines = s["title"].split("\n")
+    step = round(size["title"] * 1.1)
+    # stack upward from BOTTOM
+    body_y = BOTTOM - round(size["body"] * 1.2)
+    title_y = body_y - 10 - step * len(lines)
+    rule_y = title_y - 8
+    kicker_y = rule_y - 12 - round(size["kicker"] * 1.15)
+    d.text((70, kicker_y), s["kicker"], font=font("Bold", size["kicker"]), fill=GOLD)
+    d.rectangle([70, rule_y, 160, rule_y + 6], fill=GOLD)
+    for i, line in enumerate(lines):
+        d.text((70, title_y + step * i), line, font=font("ExtraBold", size["title"]), fill=WHITE)
+    d.text((70, body_y), s["body"], font=font("SemiBold", size["body"]), fill=SOFT)
     return fr
 
 
@@ -109,7 +128,7 @@ def end_card(question, big, sub):
 
 def build(name, photo_dir, out_dir):
     end, slides = REELS[name]
-    frames = [slide(photo_dir, s) for s in slides] + [end_card(*end)]
+    frames = [slide(photo_dir, s, TEXT_BY_REEL.get(name, TEXT)) for s in slides] + [end_card(*end)]
     total = SLIDE * len(slides) + END
     if total > BED:
         sys.exit(f"{name}: reel is longer than the {BED} s sound bed")
