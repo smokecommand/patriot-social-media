@@ -29,7 +29,8 @@ TEXT_W = 810  # from SAFE_LEFT up to the like/share icons (x 905)
 TEXT = {"title": 92, "body": 46, "kicker": 40}
 # reels first approved with larger wording keep that size
 TEXT_BY_REEL = {name: {"title": 104, "body": 50, "kicker": 46}
-                for name in ("11-water-on-hardwood", "12-tile-and-block-walls")}
+                for name in ("11-water-on-hardwood", "12-tile-and-block-walls", "03-first-48-hours",
+                             "04-midnight-call-24-7", "05-storm-ready")}
 
 # blur = boxes (in 1080x1440 photo pixels) over papers, labels or anything private.
 # crop = (left, top, right, bottom) as fractions of the photo; keep it 3:4.
@@ -50,6 +51,24 @@ REELS = {
         dict(c="A01", blur=[(238, 868, 428, 956)], kicker="FURNITURE", title="UP OFF\nTHE FLOOR", body="Moved before the walls come open."),
         dict(c="A02", crop=(0.33, 0.13, 1.0, 0.80), blur=[(542, 966, 768, 1092)], kicker="WRAPPED IN", title="PLASTIC", body="Kept clean from the dust."),
         dict(c="A04", blur=[(332, 846, 484, 906)], kicker="THEN", title="FLOOD\nCUTS", body="Wet drywall out, walls drying.")]),
+    # Reels 03-05 use photos/reel-rebuild-2026-12 as PHOTO_DIR.
+    "03-first-48-hours": (("ON-SITE IN", "60 MINUTES", "Greater Houston · 24/7 · No voicemail"), [
+        dict(c="past12", kicker="WATER DAMAGE TIMELINE", title="THE FIRST\n48 HOURS", body=""),
+        dict(c="past2", kicker="HOUR 1", title="WATER\nSPREADS", body="Into carpet, pad and baseboards."),
+        dict(c="past13", kicker="HOURS 1–24", title="MATERIALS\nSOAK IT UP", body="Drywall wicks. Wood floors swell."),
+        dict(c="past16", kicker="24–48 HOURS", title="MOLD RISK\nBEGINS", body="This is the window that matters."),
+        dict(c="past5", kicker="THE FIX", title="CALL EARLY", body="We answer 24/7 and start drying fast.")]),
+    "04-midnight-call-24-7": (("ON-SITE IN", "60 MINUTES", "Greater Houston · 24/7 · No voicemail"), [
+        dict(c="past8", kicker="2 A.M. CALL?", title="WATER\nDOESN'T WAIT", body=""),
+        dict(c="past21", kicker="24/7 LIVE DISPATCH", title="A REAL PERSON\nANSWERS", body="No voicemail. Ever."),
+        dict(c="past26", kicker="ON-SITE IN 60 MINUTES", title="CREW AND\nGEAR, READY", body="No second trip for equipment."),
+        dict(c="past29", kicker="RIGHT AWAY", title="DRYING\nSTARTS", body="Extraction, air movers and dehumidifiers set up that night.")]),
+    "05-storm-ready": (("ON-SITE IN", "60 MINUTES", "Greater Houston · 24/7 · No voicemail"), [
+        dict(c="web_flooded_street", kicker="STORM SEASON", title="IS YOUR HOME\nREADY?", body=""),
+        dict(c="p2", kicker="CHECK", title="CLEAR YOUR\nGUTTERS", body="Overflow finds its way inside."),
+        dict(c="p6", kicker="CHECK", title="TEST YOUR\nSUMP PUMP", body="Before the rain, not during."),
+        dict(c="p5", blur=[(95, 95, 260, 215), (0, 280, 98, 550)], kicker="CHECK", title="FIND YOUR\nSHUTOFF", body="Every adult in the house should know where it is."),
+        dict(c="past37", kicker="CHECK", title="SAVE OUR\nNUMBER", body="346.688.9124\n24/7, no voicemail.")]),
     "14-high-flood-cuts": (("HIGH WATER?", "CUT HIGH. DRY RIGHT.", "Then we rebuild it · 24/7"), [
         dict(c="C08", kicker="CUT ABOVE", title="THE WATER\nLINE", body="Four feet up in this house."),
         dict(c="C03", kicker="EVERY WALL", title="OPENED", body="Room after room."),
@@ -73,6 +92,8 @@ def fit(draw, text, weight, size, width):
 
 def wrap(draw, text, f, width):
     """One line if it fits, otherwise two lines of about the same length."""
+    if "\n" in text:
+        return text.split("\n")
     if draw.textlength(text, font=f) <= width:
         return [text]
     words = text.split()
@@ -99,7 +120,7 @@ def slide(photo_dir, s, size):
     d = ImageDraw.Draw(fr)
     # stack the wording upward from BOTTOM
     body_font = font("SemiBold", size["body"])
-    body = wrap(d, s["body"], body_font, TEXT_W)
+    body = wrap(d, s["body"], body_font, TEXT_W) if s["body"] else []
     lines = s["title"].split("\n")
     step, body_step = round(size["title"] * 1.1), round(size["body"] * 1.25)
     body_y = BOTTOM - body_step * len(body)
@@ -115,7 +136,7 @@ def slide(photo_dir, s, size):
     d.text((SAFE_LEFT, kicker_y), s["kicker"], font=font("Bold", size["kicker"]), fill=GOLD)
     d.rectangle([SAFE_LEFT, rule_y, SAFE_LEFT + 90, rule_y + 6], fill=GOLD)
     for i, line in enumerate(lines):
-        d.text((SAFE_LEFT, title_y + step * i), line, font=font("ExtraBold", size["title"]), fill=WHITE)
+        d.text((SAFE_LEFT, title_y + step * i), line, font=fit(d, line, "ExtraBold", size["title"], TEXT_W), fill=WHITE)
     for i, line in enumerate(body):
         d.text((SAFE_LEFT, body_y + body_step * i), line, font=body_font, fill=SOFT)
     # tight shadow so the white logo reads on pale walls without hazing the photo
