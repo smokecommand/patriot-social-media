@@ -2,8 +2,11 @@
 
 Usage: python3 reels_v9.py PHOTO_DIR OUT_DIR [reel-name ...]
 PHOTO_DIR holds <code>.jpg files (codes are listed in photo_log.md).
-Layout: 2.8 s per photo, 0.4 s crossfade, 300 px corner logo, 900 px end-card logo.
-Wording sits at the very bottom on a solid navy panel; the whole 3:4 photo shows above it.
+Layout: 2.8 s per photo, 0.4 s crossfade, 300 px corner logo, 700 px end-card logo.
+Everything stays inside the area the Facebook and Instagram apps leave clear (see SAFE_*),
+measured on Dustin's phone Dec 22: the app crops about 55 px off each side, covers the top
+with the clock and buttons, the right edge with like/share icons, and the bottom with the
+page name and caption.
 Sound: reels-v2/03-first-48-hours.mp4, 0-10.4 s then the 4.4-10.4 s phrase repeated.
 """
 import os
@@ -21,7 +24,8 @@ FONTS = "/usr/share/fonts/opentype/inter/Inter-%s.otf"
 W, H, PHOTO_H = 1080, 1920, 1440
 NAVY, GOLD, WHITE, SOFT = (27, 41, 71), (230, 162, 26), (255, 255, 255), (226, 232, 242)
 SLIDE, FADE, END, BED = 2.8, 0.4, 4.2, 30
-BOTTOM = 1850  # lowest edge of the wording
+SAFE_LEFT, SAFE_TOP, BOTTOM = 95, 268, 1590  # BOTTOM = lowest edge of the wording
+TEXT_W = 810  # from SAFE_LEFT up to the like/share icons (x 905)
 TEXT = {"title": 92, "body": 46, "kicker": 40}
 # reels first approved with larger wording keep that size
 TEXT_BY_REEL = {name: {"title": 104, "body": 50, "kicker": 46}
@@ -67,6 +71,15 @@ def fit(draw, text, weight, size, width):
     return font(weight, size)
 
 
+def wrap(draw, text, f, width):
+    """One line if it fits, otherwise two lines of about the same length."""
+    if draw.textlength(text, font=f) <= width:
+        return [text]
+    words = text.split()
+    splits = [(" ".join(words[:i]), " ".join(words[i:])) for i in range(1, len(words))]
+    return list(min(splits, key=lambda pair: max(draw.textlength(t, font=f) for t in pair)))
+
+
 def center(draw, y, text, f, fill):
     draw.text(((W - draw.textlength(text, font=f)) / 2, y), text, font=f, fill=fill)
 
@@ -83,46 +96,51 @@ def slide(photo_dir, s, size):
         im.paste(im.filter(ImageFilter.GaussianBlur(12)), (0, 0), mask.filter(ImageFilter.GaussianBlur(4)))
     fr = Image.new("RGB", (W, H), NAVY)
     fr.paste(im, (0, 0))
-    # only the last strip of the photo softens into the navy panel
-    fade = Image.new("L", (1, H), 255)
-    for y in range(PHOTO_H):
-        fade.putpixel((0, y), max(0, min(255, int(255 * (y - 1385) / 55))))
-    fr.paste(NAVY, (0, 0), fade.resize((W, H)))
-    # tight shadow so the white logo reads on pale walls without hazing the photo
-    lg = logo(300)
-    shadow = Image.new("L", (W, H), 0)
-    shadow.paste(lg.getchannel("A"), (40, 43))
-    shadow = shadow.crop((0, 0, 420, 400)).filter(ImageFilter.GaussianBlur(9)).point(lambda v: min(225, v * 2))
-    fr.paste((8, 14, 28), (0, 0), shadow)
-    fr.paste(lg, (40, 40), lg)
     d = ImageDraw.Draw(fr)
+    # stack the wording upward from BOTTOM
+    body_font = font("SemiBold", size["body"])
+    body = wrap(d, s["body"], body_font, TEXT_W)
     lines = s["title"].split("\n")
-    step = round(size["title"] * 1.1)
-    # stack upward from BOTTOM
-    body_y = BOTTOM - round(size["body"] * 1.2)
+    step, body_step = round(size["title"] * 1.1), round(size["body"] * 1.25)
+    body_y = BOTTOM - body_step * len(body)
     title_y = body_y - 10 - step * len(lines)
     rule_y = title_y - 8
     kicker_y = rule_y - 12 - round(size["kicker"] * 1.15)
-    d.text((70, kicker_y), s["kicker"], font=font("Bold", size["kicker"]), fill=GOLD)
-    d.rectangle([70, rule_y, 160, rule_y + 6], fill=GOLD)
+    # solid navy behind the wording, with only a short soft edge above it
+    edge = kicker_y - 20
+    fade = Image.new("L", (1, H), 255)
+    for y in range(edge):
+        fade.putpixel((0, y), max(0, min(255, int(255 * (y - edge + 55) / 55))))
+    fr.paste(NAVY, (0, 0), fade.resize((W, H)))
+    d.text((SAFE_LEFT, kicker_y), s["kicker"], font=font("Bold", size["kicker"]), fill=GOLD)
+    d.rectangle([SAFE_LEFT, rule_y, SAFE_LEFT + 90, rule_y + 6], fill=GOLD)
     for i, line in enumerate(lines):
-        d.text((70, title_y + step * i), line, font=font("ExtraBold", size["title"]), fill=WHITE)
-    d.text((70, body_y), s["body"], font=font("SemiBold", size["body"]), fill=SOFT)
+        d.text((SAFE_LEFT, title_y + step * i), line, font=font("ExtraBold", size["title"]), fill=WHITE)
+    for i, line in enumerate(body):
+        d.text((SAFE_LEFT, body_y + body_step * i), line, font=body_font, fill=SOFT)
+    # tight shadow so the white logo reads on pale walls without hazing the photo
+    lg = logo(300)
+    shadow = Image.new("L", (W, H), 0)
+    shadow.paste(lg.getchannel("A"), (SAFE_LEFT, SAFE_TOP + 3))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(9)).point(lambda v: min(225, v * 2))
+    fr.paste((8, 14, 28), (0, 0), shadow)
+    fr.paste(lg, (SAFE_LEFT, SAFE_TOP), lg)
     return fr
 
 
 def end_card(question, big, sub):
     fr = Image.new("RGB", (W, H), NAVY)
-    lg = logo(900)
-    fr.paste(lg, ((W - 900) // 2, 170), lg)
+    lg = logo(700)
+    fr.paste(lg, ((W - 700) // 2, 262), lg)
     d = ImageDraw.Draw(fr)
-    center(d, 1050, question, fit(d, question, "Bold", 72, 960), WHITE)
-    center(d, 1148, big, fit(d, big, "ExtraBold", 82, 960), GOLD)
-    center(d, 1285, sub, font("Medium", 44), SOFT)
-    center(d, 1400, "346.688.9124", font("Bold", 116), WHITE)
-    center(d, 1550, "www.patriotwms.com", font("SemiBold", 48), WHITE)
-    center(d, 1645, "Licensed & IICRC Certified", font("SemiBold", 44), GOLD)
-    center(d, 1710, "Houston, TX & surrounding areas", font("Medium", 40), SOFT)
+    center(d, 932, question, fit(d, question, "Bold", 72, 880), WHITE)
+    center(d, 1020, big, fit(d, big, "ExtraBold", 82, 880), GOLD)
+    # from here down the like/share icons take the right side, so lines stay under 730 px
+    center(d, 1138, sub, fit(d, sub, "Medium", 44, 730), SOFT)
+    center(d, 1210, "346.688.9124", fit(d, "346.688.9124", "Bold", 116, 730), WHITE)
+    center(d, 1352, "www.patriotwms.com", font("SemiBold", 48), WHITE)
+    center(d, 1440, "Licensed & IICRC Certified", font("SemiBold", 44), GOLD)
+    center(d, 1508, "Houston, TX & surrounding areas", font("Medium", 40), SOFT)
     return fr
 
 

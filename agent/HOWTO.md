@@ -2,7 +2,7 @@
 
 These are the working files for the hands-off social media setup for Patriot Water Mitigation Specialists.
 
-> **Dec 22 2026:** build new reels with `scripts/reels_v9.py` (Dec 20 rules: 2.8 s per photo, 300 px corner logo, 900 px end-card logo, new end-card text, continuous sound; Dec 22: wording on a solid navy panel at the very bottom, no haze over the photo). Where the notes below differ on layout, end card, sound or posting days, reels_v9.py and the task's rules win.
+> **Dec 22 2026:** build new reels with `scripts/reels_v9.py` (Dec 20 rules: 2.8 s per photo, 300 px corner logo, 900 px end-card logo, new end-card text, continuous sound; Dec 22 evening: logo, wording and end card stay inside the area the apps leave clear, solid navy behind the wording, no haze over the photo). Where the notes below differ on layout, end card, sound or posting days, reels_v9.py and the task's rules win.
 
 ## What's here
 | Path | What it is |

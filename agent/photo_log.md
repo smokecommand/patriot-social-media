@@ -85,3 +85,5 @@ Oct 2024 photo codes in Dropbox "Best Photos": A## = "#.jpg", B## = "# (1).jpg" 
 Photos stay in "Best Photos" until their reel is scheduled. The Jan 27 "SCHEDULED" row above for reel 10 is wrong: those Buffer posts do not exist.
 
 Dec 22, 3:35 PM: Dustin asked for the wording and navy panel at the very bottom, same text size, more photo showing. All five reels (10 to 14) rebuilt that way in reels-2026-12/. New videos swapped into the Buffer drafts (10, 13, 14) and the scheduled posts for Feb 3 (11) and Feb 10 (12). Older videos to go back to: 11 = asset 6b26f7757d05501a253ba1dc, 12 = asset 6b26f777be1551a467d36727.
+
+Dec 22, 8 PM: Dustin sent phone screenshots of the attic reel showing the app covering the logo, wording and end card. Reels 10 to 14 rebuilt again with everything inside the clear area (SAFE_* values in reels_v9.py) and swapped into the same Buffer posts. This replaces the 3:35 PM "very bottom" layout.
