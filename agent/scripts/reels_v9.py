@@ -30,7 +30,7 @@ TEXT = {"title": 92, "body": 46, "kicker": 40}
 # reels first approved with larger wording keep that size
 TEXT_BY_REEL = {name: {"title": 104, "body": 50, "kicker": 46}
                 for name in ("11-water-on-hardwood", "12-tile-and-block-walls", "03-first-48-hours",
-                             "04-midnight-call-24-7", "05-storm-ready")}
+                             "04-midnight-call-24-7", "05-storm-ready", "07-hidden-water", "08-small-leak-big-spread")}
 
 # blur = boxes (in 1080x1440 photo pixels) over papers, labels or anything private.
 # crop = (left, top, right, bottom) as fractions of the photo; keep it 3:4.
@@ -51,7 +51,7 @@ REELS = {
         dict(c="A01", blur=[(238, 868, 428, 956)], kicker="FURNITURE", title="UP OFF\nTHE FLOOR", body="Moved before the walls come open."),
         dict(c="A02", crop=(0.33, 0.13, 1.0, 0.80), blur=[(542, 966, 768, 1092)], kicker="WRAPPED IN", title="PLASTIC", body="Kept clean from the dust."),
         dict(c="A04", blur=[(332, 846, 484, 906)], kicker="THEN", title="FLOOD\nCUTS", body="Wet drywall out, walls drying.")]),
-    # Reels 03-05 use photos/reel-rebuild-2026-12 as PHOTO_DIR.
+    # Reels 03-08 use photos/reel-rebuild-2026-12 as PHOTO_DIR.
     "03-first-48-hours": (("ON-SITE IN", "60 MINUTES", "Greater Houston · 24/7 · No voicemail"), [
         dict(c="past12", kicker="WATER DAMAGE TIMELINE", title="THE FIRST\n48 HOURS", body=""),
         dict(c="past2", kicker="HOUR 1", title="WATER\nSPREADS", body="Into carpet, pad and baseboards."),
@@ -69,6 +69,14 @@ REELS = {
         dict(c="p6", kicker="CHECK", title="TEST YOUR\nSUMP PUMP", body="Before the rain, not during."),
         dict(c="p5", blur=[(95, 95, 260, 215), (0, 280, 98, 550)], kicker="CHECK", title="FIND YOUR\nSHUTOFF", body="Every adult in the house should know where it is."),
         dict(c="past37", kicker="CHECK", title="SAVE OUR\nNUMBER", body="346.688.9124\n24/7, no voicemail.")]),
+    "07-hidden-water": (("ON-SITE IN", "60 MINUTES", "Greater Houston · 24/7 · No voicemail"), [
+        dict(c="d10", crop=(0.1, 0.2, 0.9, 1.0), kicker="WHAT YOU CAN'T SEE", title="HIDDEN\nWATER", body="Thermal shows what's behind the wall."),
+        dict(c="d13", kicker="BEHIND THE DRYWALL", title="WET WALL\nCAVITIES", body="Open it up, or it molds."),
+        dict(c="d14", kicker="UNDER THE FLOORING", title="SOAKED\nSUBFLOOR", body="Dry it. Don't trap it.")]),
+    "08-small-leak-big-spread": (("ON-SITE IN", "60 MINUTES", "Greater Houston · 24/7 · No voicemail"), [
+        dict(c="d08", kicker="IT STARTS SMALL", title="ONE LEAK", body="A supply line, a dishwasher,\na water heater."),
+        dict(c="d04", kicker="THEN IT TRAVELS", title="UNDER CABINETS\nAND CARPET", body="Further than the wet spot shows."),
+        dict(c="d11", kicker="WE STOP IT", title="DRIED TO\nSTANDARD", body="IICRC S500. Readings every day.")]),
     "14-high-flood-cuts": (("HIGH WATER?", "CUT HIGH. DRY RIGHT.", "Then we rebuild it · 24/7"), [
         dict(c="C08", kicker="CUT ABOVE", title="THE WATER\nLINE", body="Four feet up in this house."),
         dict(c="C03", kicker="EVERY WALL", title="OPENED", body="Room after room."),
@@ -135,8 +143,9 @@ def slide(photo_dir, s, size):
     fr.paste(NAVY, (0, 0), fade.resize((W, H)))
     d.text((SAFE_LEFT, kicker_y), s["kicker"], font=font("Bold", size["kicker"]), fill=GOLD)
     d.rectangle([SAFE_LEFT, rule_y, SAFE_LEFT + 90, rule_y + 6], fill=GOLD)
+    title_font = min((fit(d, line, "ExtraBold", size["title"], TEXT_W) for line in lines), key=lambda f: f.size)
     for i, line in enumerate(lines):
-        d.text((SAFE_LEFT, title_y + step * i), line, font=fit(d, line, "ExtraBold", size["title"], TEXT_W), fill=WHITE)
+        d.text((SAFE_LEFT, title_y + step * i), line, font=title_font, fill=WHITE)
     for i, line in enumerate(body):
         d.text((SAFE_LEFT, body_y + body_step * i), line, font=body_font, fill=SOFT)
     # tight shadow so the white logo reads on pale walls without hazing the photo
