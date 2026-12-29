@@ -91,3 +91,12 @@ Dec 22, 8 PM: Dustin sent phone screenshots of the attic reel showing the app co
 Dec 22, 9 PM: the Dec 23, Dec 30 and Jan 6 reels (reels-v2/03, 04, 05) rebuilt in the same clear-area layout as reels-2026-12/03, 04, 05, same photos and wording; "Father & son owned · Manvel, TX" replaced by the current end card. The original past* photos were not on hand, so clean copies were taken from the first frame of each slide of the old videos and saved in photos/reel-rebuild-2026-12/. Same Buffer posts, dates and times. To go back, use reels-v2/03, 04 and 05.
 
 Same night: Jan 13 (07) and Jan 20 (08) rebuilt too, from the Dropbox originals in "Used - reuse later/2027-01" (d08, d04, d11, d10, d13, d14), same wording. Notes on the fridge in d08 are blurred. Same Buffer posts, dates and times. To go back: Buffer assets 6b19d7890d4625950e78bcfb (07) and 6b19d78a3e61ba99862cfeb8 (08). Every reel now in the queue uses the clear-area layout.
+
+### Dec 29 2026
+| Piece | Photos | Buffer FB / IG | Status |
+|---|---|---|---|
+| reels-2026-12/10-flood-cuts-bedroom.mp4 | B14, B13, B15 (moved to Used/2027-01) | 6b2acf20686d599fa871e5b5 / 6b2acf20686d599fa871e5b8 | SCHEDULED Wed Jan 27 2027 11 AM |
+| reels-2026-12/13-contents-covered.mp4 | A01, A02, A04 (moved to Used/2027-02) | 6b2acf2097b6cc552151ef58 / 6b2acf2097b6cc552151ef59 | SCHEDULED Wed Feb 17 2027 11 AM |
+| reels-2026-12/14-high-flood-cuts.mp4 | C08, C03, C02 (still in Best Photos) | 6b2acf218eb991d929720780 / 6b2acf21686d599fa871e5ba | APPROVED, draft, waiting for a slot, for Wed Feb 24 |
+
+Queue 10/10 on each channel through Feb 17. No new piece made (queue is more than 5 weeks out).
